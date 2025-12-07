@@ -2,7 +2,7 @@
 
 import { Box, Container, Typography, Link, Stack } from "@mui/material";
 import { Facebook, Twitter, Instagram, LinkedIn } from "@mui/icons-material";
-
+import "@/styles/utilities.less";
 export default function Footer() {
   return (
     <Box

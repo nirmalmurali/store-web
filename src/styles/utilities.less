@@ -1,12 +1,5 @@
 @import "./variables.less";
 // Color List for Utility Class Generation
-@colors: primary @primary-color, secondary @secondary-color,
-  success @success-color, danger @danger-color, error @error-color,
-  warning @warning-color, info @info-color, light @light-color, dark @dark-color,
-  white @white, black @black, vampire-grey @vampire-grey, pearl-bush @pearl-bush,
-  gray-one @gray-one, gray-two @gray-two, gray-three @gray-three,
-  background-one @background-one, background-two @background-two,
-  primary-transparent @primary-transparent;
 // ============================================
 // UTILITIES.LESS - Utility Classes
 // ============================================
@@ -41,10 +34,10 @@
 .fw-loop(1);
 
 // Generate Font Colors and Background Colors start
-
 .generate-colors-class(@i: 1) when (@i <= length(@colors)) {
-  @name: extract(extract(@colors, @i), 1);
-  @value: extract(extract(@colors, @i), 2);
+  @item: extract(@colors, @i);
+  @name: extract(@item, 1);
+  @value: extract(@item, 2);
 
   .font-color-@{name} {
     color: @value !important;
@@ -58,6 +51,7 @@
 }
 
 .generate-colors-class();
+// Generate Font Colors and Background Colors end
 
 // Generate Font Colors and Background Colors end
 
